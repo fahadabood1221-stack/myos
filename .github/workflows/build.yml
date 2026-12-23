@@ -1,0 +1,16 @@
+name: Build MyOS ISO
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyOS-iso
+          path: work/*.iso
+          if-no-files-found: error
